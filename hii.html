@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Minimal | Advanced Dashboard</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        background: '#09090b',
+                        surface: 'rgba(24, 24, 27, 0.4)',
+                        surfaceHover: 'rgba(39, 39, 42, 0.6)',
+                        border: '#27272a',
+                        primary: '#818cf8',
+                        success: '#34d399',
+                        warning: '#fbbf24',
+                        danger: '#f87171',
+                        textMain: '#f4f4f5',
+                        textMuted: '#a1a1aa'
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #09090b;
+            color: #f4f4f5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass-panel {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(39, 39, 42, 0.5);
+        }
+
+        /* Animation Delays */
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+
+        .interactive-card { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .interactive-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), 0 0 20px rgba(129, 140, 248, 0.05);
+            border-color: rgba(129, 140, 248, 0.2);
+            background: var(--surfaceHover);
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <nav class="glass-panel fixed w-full z-50 border-b border-zinc-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20">
+                        <i data-lucide="hexagon" class="text-primary w-5 h-5"></i>
+                    </div>
+                    <span class="font-semibold tracking-tight text-lg">Nexus<span class="text-primary">DB</span></span>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#" class="text-textMain hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Overview</a>
+                        <a href="#" class="text-textMuted hover:text-textMain px-3 py-2 rounded-md text-sm font-medium transition-colors">Analytics</a>
+                        <a href="#" class="text-textMuted hover:text-textMain px-3 py-2 rounded-md text-sm font-medium transition-colors">Integrations</a>
+                        <a href="#" class="text-textMuted hover:text-textMain px-3 py-2 rounded-md text-sm font-medium transition-colors">Settings</a>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button class="text-textMuted hover:text-textMain transition-colors">
+                        <i data-lucide="bell" class="w-5 h-5"></i>
+                    </button>
+                    <div class="h-8 w-8 rounded-full bg-gradient-to-tr from-zinc-700 to-zinc-600 flex items-center justify-center cursor-pointer border border-zinc-500">
+                        <span class="text-xs font-medium">PU</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        
+        <div class="mb-8 opacity-0 animate-fade-up">
+            <h1 class="text-3xl font-semibold tracking-tight">System Analytics</h1>
+            <p class="text-textMuted mt-1 text-sm">Comprehensive real-time telemetry and usage breakdown.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="glass-panel rounded-2xl p-5 interactive-card opacity-0 animate-fade-up delay-100">
+                <p class="text-sm font-medium text-textMuted mb-1">Total API Calls</p>
+                <h3 class="text-2xl font-semibold mb-2">2.4M</h3>
+                <span class="text-success text-xs flex items-center font-medium"><i data-lucide="trending-up" class="w-3 h-3 mr-1"></i> +14.5%</span>
+            </div>
+            <div class="glass-panel rounded-2xl p-5 interactive-card opacity-0 animate-fade-up delay-200">
+                <p class="text-sm font-medium text-textMuted mb-1">Avg Latency</p>
+                <h3 class="text-2xl font-semibold mb-2">42ms</h3>
+                <span class="text-success text-xs flex items-center font-medium"><i data-lucide="trending-down" class="w-3 h-3 mr-1"></i> -2.4ms</span>
+            </div>
+            <div class="glass-panel rounded-2xl p-5 interactive-card opacity-0 animate-fade-up delay-300">
+                <p class="text-sm font-medium text-textMuted mb-1">Bandwidth</p>
+                <h3 class="text-2xl font-semibold mb-2">1.8 TB</h3>
+                <span class="text-warning text-xs flex items-center font-medium"><i data-lucide="minus" class="w-3 h-3 mr-1"></i> 0.0%</span>
+            </div>
+            <div class="glass-panel rounded-2xl p-5 interactive-card opacity-0 animate-fade-up delay-400">
+                <p class="text-sm font-medium text-textMuted mb-1">Error Rate</p>
+                <h3 class="text-2xl font-semibold mb-2">0.01%</h3>
+                <span class="text-danger text-xs flex items-center font-medium"><i data-lucide="trending-up" class="w-3 h-3 mr-1"></i> +0.002%</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+            <div class="glass-panel rounded-2xl p-6 lg:col-span-2 opacity-0 animate-fade-up delay-400 interactive-card">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-lg font-medium">Network Traffic</h2>
+                    <div class="flex gap-2">
+                        <button class="px-3 py-1 text-xs font-medium rounded-md bg-zinc-800 text-textMain border border-zinc-700">1H</button>
+                        <button class="px-3 py-1 text-xs font-medium rounded-md bg-primary/10 text-primary border border-primary/20">24H</button>
+                    </div>
+                </div>
+                <div class="relative h-64 w-full">
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 opacity-0 animate-fade-up delay-400 interactive-card flex flex-col">
+                <h2 class="text-lg font-medium mb-6">Endpoint Distribution</h2>
+                <div class="relative flex-grow w-full flex items-center justify-center min-h-[200px]">
+                    <canvas id="doughnutChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="glass-panel rounded-2xl p-6 opacity-0 animate-fade-up delay-500 interactive-card">
+                <h2 class="text-lg font-medium mb-6">Avg Response Time (ms)</h2>
+                <div class="relative h-64 w-full">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 opacity-0 animate-fade-up delay-500 interactive-card flex flex-col">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-lg font-medium">Recent Alerts</h2>
+                    <button class="text-xs text-primary hover:text-indigo-400">View All</button>
+                </div>
+                <div class="flex-grow flex flex-col gap-4">
+                    <div class="flex items-start gap-4 p-3 rounded-lg bg-zinc-800/30 border border-zinc-700/50">
+                        <div class="p-2 rounded-full bg-danger/10 text-danger mt-1">
+                            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium">Rate Limit Exceeded</h4>
+                            <p class="text-xs text-textMuted mt-1">Project 'Alpha' hit the 10k/min threshold.</p>
+                            <span class="text-[10px] text-zinc-500 mt-2 block">2 mins ago</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-3 rounded-lg bg-zinc-800/30 border border-zinc-700/50">
+                        <div class="p-2 rounded-full bg-warning/10 text-warning mt-1">
+                            <i data-lucide="cpu" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium">High CPU Utilization</h4>
+                            <p class="text-xs text-textMuted mt-1">US-East-1 cluster reporting 85% load.</p>
+                            <span class="text-[10px] text-zinc-500 mt-2 block">15 mins ago</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-3 rounded-lg bg-zinc-800/30 border border-zinc-700/50">
+                        <div class="p-2 rounded-full bg-success/10 text-success mt-1">
+                            <i data-lucide="check-circle" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-medium">Backup Completed</h4>
+                            <p class="text-xs text-textMuted mt-1">Automated daily snapshot verified.</p>
+                            <span class="text-[10px] text-zinc-500 mt-2 block">1 hour ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // Common Chart Defaults for Dark Theme
+        Chart.defaults.color = '#a1a1aa';
+        Chart.defaults.font.family = 'Inter';
+        
+        window.addEventListener('DOMContentLoaded', () => {
+            // 1. Line Chart
+            const lineCtx = document.getElementById('lineChart').getContext('2d');
+            const gradient = lineCtx.createLinearGradient(0, 0, 0, 300);
+            gradient.addColorStop(0, 'rgba(129, 140, 248, 0.25)');
+            gradient.addColorStop(1, 'rgba(129, 140, 248, 0)');
+
+            new Chart(lineCtx, {
+                type: 'line',
+                data: {
+                    labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '24:00'],
+                    datasets: [{
+                        label: 'Requests',
+                        data: [120, 190, 430, 850, 620, 310, 150],
+                        borderColor: '#818cf8',
+                        backgroundColor: gradient,
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#09090b',
+                        pointBorderColor: '#818cf8',
+                        pointBorderWidth: 2,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(39, 39, 42, 0.4)', drawBorder: false } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // 2. Doughnut Chart
+            const doughnutCtx = document.getElementById('doughnutChart').getContext('2d');
+            new Chart(doughnutCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['/api/v1/users', '/api/v1/auth', '/api/v1/data', 'Other'],
+                    datasets: [{
+                        data: [45, 25, 20, 10],
+                        backgroundColor: ['#818cf8', '#34d399', '#fbbf24', '#f87171'],
+                        borderColor: '#09090b',
+                        borderWidth: 4,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '75%',
+                    plugins: {
+                        legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } }
+                    }
+                }
+            });
+
+            // 3. Bar Chart
+            const barCtx = document.getElementById('barChart').getContext('2d');
+            new Chart(barCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Response Time',
+                        data: [42, 45, 39, 51, 40, 35, 38],
+                        backgroundColor: 'rgba(129, 140, 248, 0.8)',
+                        hoverBackgroundColor: '#818cf8',
+                        borderRadius: 6,
+                        barThickness: 'flex',
+                        maxBarThickness: 32
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, grid: { color: 'rgba(39, 39, 42, 0.4)', drawBorder: false } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
