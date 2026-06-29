@@ -62,9 +62,11 @@ function ProfileMenu() {
         className="
         flex
         items-center
-        gap-4
-        px-4
-        py-3
+        gap-2.5
+        sm:gap-4
+        p-1.5
+        sm:px-4
+        sm:py-3
         rounded-2xl
         bg-[#353C48]
         border border-white/5
@@ -73,19 +75,23 @@ function ProfileMenu() {
       "
       >
         {/* Avatar */}
-        <div className="relative">
+        <div className="relative shrink-0">
           <div
             className="
-            w-12
-            h-12
-            rounded-2xl
+            w-9
+            h-9
+            sm:w-12
+            sm:h-12
+            rounded-xl
+            sm:rounded-2xl
             bg-orange-400
             flex
             items-center
             justify-center
             text-black
             font-bold
-            text-lg
+            text-base
+            sm:text-lg
           "
           >
             A
@@ -96,8 +102,10 @@ function ProfileMenu() {
             absolute
             bottom-0
             right-0
-            w-3
-            h-3
+            w-2.5
+            h-2.5
+            sm:w-3
+            sm:h-3
             rounded-full
             bg-emerald-400
             border-2
@@ -107,7 +115,7 @@ function ProfileMenu() {
         </div>
 
         {/* User Info */}
-        <div>
+        <div className="hidden sm:block">
           <h3 className="text-white text-sm font-semibold">
             Admin
           </h3>
@@ -123,6 +131,7 @@ function ProfileMenu() {
             text-gray-500
             transition-all
             duration-300
+            hidden sm:block
             ${open ? "rotate-180" : ""}
           `}
         />
@@ -147,6 +156,7 @@ function ProfileMenu() {
           right-0
           mt-4
           w-64
+          max-w-[calc(100vw-2rem)]
           bg-[#353C48]
           border border-white/5
           rounded-3xl

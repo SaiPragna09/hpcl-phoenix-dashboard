@@ -105,9 +105,13 @@ function SearchBar() {
         flex
         items-center
         gap-3
-        w-80
-        px-5
-        py-3
+        w-full
+        sm:w-64
+        lg:w-80
+        px-4
+        sm:px-5
+        py-2.5
+        sm:py-3
         rounded-xl
         bg-[#353C48]
         border

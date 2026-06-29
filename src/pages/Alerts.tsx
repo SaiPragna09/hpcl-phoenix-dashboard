@@ -18,7 +18,7 @@ function Alerts() {
     <MainLayout>
 
       {/* Header */}
-      <div className="mb-10">
+      <div className="mb-6 sm:mb-10">
 
         <OperationsStatusHeader />
 
@@ -37,12 +37,12 @@ function Alerts() {
       <AlertsKPICards />
 
 {/* Live Feed + Trend */}
-<div className="grid lg:grid-cols-7 gap-8 mt-14">
+<div className="grid lg:grid-cols-7 grid-cols-1 gap-4 sm:gap-8 mt-8 sm:mt-14">
 
   {/* Live Feed */}
   <div className="lg:col-span-4">
 
-    <h2 className="text-2xl font-bold text-red-300 mb-6">
+    <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-red-300 mb-4 sm:mb-6">
       Live Alert Feed
     </h2>
 
@@ -53,7 +53,7 @@ function Alerts() {
   {/* Alert Trend */}
   <div className="lg:col-span-3">
 
-    <h2 className="text-2xl font-bold text-cyan-200 mb-6">
+    <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-cyan-200 mb-4 sm:mb-6">
       Alert Trends
     </h2>
 
@@ -62,9 +62,9 @@ function Alerts() {
   </div>
 
 </div>
-      <div className="mt-10">
+      <div className="mt-6 sm:mt-10">
 
-        <h2 className="text-2xl font-bold text-cyan-100 mb-6">
+        <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-cyan-100 mb-4 sm:mb-6">
           Refinery Unit Status
         </h2>
 
@@ -72,9 +72,9 @@ function Alerts() {
 
       </div>
       {/* Critical Alerts */}
-      <div className="mt-14">
+      <div className="mt-8 sm:mt-14">
 
-        <h2 className="text-2xl font-bold text-orange-300 mb-6">
+        <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-orange-300 mb-4 sm:mb-6">
           Critical Alerts
         </h2>
 
@@ -84,11 +84,11 @@ function Alerts() {
 
       {/* Bottom Cards */}
 
-      <div className="grid lg:grid-cols-2 gap-8 mt-14 mb-10">
+      <div className="grid lg:grid-cols-2 gap-4 sm:gap-8 mt-8 sm:mt-14 mb-6 sm:mb-10">
 
         <div>
 
-          <h2 className="text-2xl font-bold text-cyan-200 mb-6">
+          <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-cyan-200 mb-4 sm:mb-6">
             Emergency Response Timeline
           </h2>
 
@@ -98,7 +98,7 @@ function Alerts() {
 
         <div>
 
-          <h2 className="text-2xl font-bold text-emerald-300 mb-6">
+          <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-emerald-300 mb-4 sm:mb-6">
             Alert Configuration
           </h2>
 

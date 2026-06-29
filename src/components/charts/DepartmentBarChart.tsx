@@ -32,34 +32,35 @@ function DepartmentBarChart() {
       className="
       bg-[#353C48]
       border border-white/5
-      rounded-3xl
-      p-8
+      rounded-2xl sm:rounded-3xl
+      p-4 sm:p-6 lg:p-8
       shadow-xl
       overflow-hidden
     "
     >
       {/* Header */}
-      <div className="flex justify-between items-start mb-8">
+      <div className="flex justify-between items-start mb-4 sm:mb-6 lg:mb-8 gap-2">
 
         <div>
-          <h2 className="text-2xl font-bold text-white">
+          <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-white">
             Department Output
           </h2>
 
-          <p className="text-sm text-gray-400 mt-1">
+          <p className="text-gray-400 mt-0.5 sm:mt-1 text-xs sm:text-sm">
             Output efficiency by refinery unit
           </p>
         </div>
 
         <div
           className="
-          px-4
-          py-2
-          rounded-xl
+          px-3 sm:px-4
+          py-1.5 sm:py-2
+          rounded-lg sm:rounded-xl
           bg-cyan-500/10
           text-cyan-400
-          text-sm
+          text-xs sm:text-sm
           font-medium
+          shrink-0
         "
         >
           5 Units
@@ -68,7 +69,7 @@ function DepartmentBarChart() {
       </div>
 
       {/* Chart */}
-      <div className="h-[350px]">
+      <div className="h-[220px] sm:h-[280px] lg:h-[350px]">
 
         <ResponsiveContainer width="100%" height="100%">
 

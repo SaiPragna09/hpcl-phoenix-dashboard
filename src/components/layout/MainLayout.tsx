@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 
@@ -7,6 +7,8 @@ type MainLayoutProps = {
 };
 
 function MainLayout({ children }: MainLayoutProps) {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   return (
     <div
       className="
@@ -50,13 +52,18 @@ function MainLayout({ children }: MainLayoutProps) {
       />
 
       {/* Sidebar */}
-      <Sidebar />
+      <Sidebar
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+      />
 
       {/* Main Content */}
-      <div className="flex-1 relative z-10">
-        <Header />
+      <div className="flex-1 relative z-10 min-w-0 flex flex-col">
+        <Header
+          onToggleSidebar={() => setSidebarOpen((prev) => !prev)}
+        />
 
-        <main className="p-10 text-white relative z-10">
+        <main className="p-4 sm:p-6 lg:p-10 text-white relative z-10 min-w-0 flex-1">
           {children}
         </main>
       </div>

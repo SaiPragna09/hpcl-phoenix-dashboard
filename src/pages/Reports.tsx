@@ -67,13 +67,13 @@ setTimeout(() => {
 return ( <MainLayout>
 
   {/* Header */}
-  <div className="mb-10">
+  <div className="mb-6 sm:mb-10">
 
-    <h1 className="text-4xl font-bold text-white">
+    <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
       Reports Management
     </h1>
 
-    <p className="text-gray-400 mt-2">
+    <p className="text-gray-400 mt-1 sm:mt-2 text-sm sm:text-base">
       Create, manage and track refinery
       inspection reports
     </p>
@@ -91,9 +91,9 @@ return ( <MainLayout>
   <ReportsKPICards />
 
   {/* Report Form */}
-  <div className="mt-14">
+  <div className="mt-8 sm:mt-14">
 
-    <h2 className="text-2xl font-bold text-cyan-100 mb-6">
+    <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-cyan-100 mb-4 sm:mb-6">
       Create Inspection Report
     </h2>
 
@@ -104,9 +104,9 @@ return ( <MainLayout>
   </div>
 
   {/* Report History */}
-  <div className="mt-14">
+  <div className="mt-8 sm:mt-14">
 
-    <h2 className="text-2xl font-bold text-cyan-100 mb-6">
+    <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-cyan-100 mb-4 sm:mb-6">
       Report History
     </h2>
 
@@ -120,9 +120,9 @@ return ( <MainLayout>
   </div>
 
   {/* Activity Timeline */}
-  <div className="mt-14 mb-10">
+  <div className="mt-8 sm:mt-14 mb-6 sm:mb-10">
 
-    <h2 className="text-2xl font-bold text-violet-100 mb-6">
+    <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-violet-100 mb-4 sm:mb-6">
       Recent Report Activity
     </h2>
 
@@ -133,11 +133,11 @@ return ( <MainLayout>
 {/* View Modal */}
 {selectedReport && (
   <div
-    className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50"
+    className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4"
     onClick={() => setSelectedReport(null)}
   >
     <div
-      className="bg-slate-900 border border-slate-700 rounded-2xl p-8 w-[700px] max-w-[95vw] shadow-2xl"
+      className="bg-slate-900 border border-slate-700 rounded-2xl p-4 sm:p-8 w-[700px] max-w-full max-h-[90vh] overflow-y-auto shadow-2xl"
       onClick={(e) => e.stopPropagation()}
     >
       <div className="flex justify-between items-center mb-6">

@@ -6,12 +6,18 @@ import {
   FileBarChart,
   TriangleAlert,
   Settings,
+  X,
 } from "lucide-react";
 
 import { NavLink } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
-function Sidebar() {
+type SidebarProps = {
+  isOpen?: boolean;
+  onClose?: () => void;
+};
+
+function Sidebar({ isOpen = false, onClose }: SidebarProps) {
   const menuItems = [
     {
       name: "Dashboard",
@@ -50,37 +56,32 @@ function Sidebar() {
     },
   ];
 
-  return (
-    <aside
-      className="
-      w-72
-      min-h-screen
-      bg-[#262C36]
-      border-r border-white/5
-      px-6
-      py-8
-      flex
-      flex-col
-    "
-    >
+  const sidebarContent = (
+    <>
       {/* Logo */}
-      <div className="mb-14">
-
-        <h1 className="text-4xl font-bold text-orange-400">
-          HPCL
-        </h1>
-
-        <p className="text-gray-500 mt-1 text-sm">
-          Operations Analytics
-        </p>
-
+      <div className="mb-14 flex items-center justify-between">
+        <div>
+          <h1 className="text-4xl font-bold text-orange-400">HPCL</h1>
+          <p className="text-gray-500 mt-1 text-sm">Operations Analytics</p>
+        </div>
+        {onClose && (
+          <button
+            onClick={onClose}
+            className="lg:hidden p-2 rounded-xl bg-[#353C48] text-gray-400 hover:text-white"
+          >
+            <X size={20} />
+          </button>
+        )}
       </div>
 
       {/* Navigation */}
-      <nav className="space-y-3">
-
+      <nav className="space-y-3 flex-1 overflow-y-auto scrollbar-thin">
         {menuItems.map((item) => (
-          <NavLink key={item.name} to={item.path}>
+          <NavLink
+            key={item.name}
+            to={item.path}
+            onClick={() => onClose?.()}
+          >
             {({ isActive }) => (
               <motion.div
                 whileHover={{
@@ -130,40 +131,91 @@ function Sidebar() {
                   flex
                   items-center
                   justify-center
+                  shrink-0
                 "
                 >
                   {item.icon}
                 </div>
 
-                <span className="font-medium">
+                <span className="font-medium whitespace-nowrap">
                   {item.name}
                 </span>
-
               </motion.div>
             )}
           </NavLink>
         ))}
-
       </nav>
 
       {/* Footer */}
-      <div className="mt-auto pt-8 border-t border-white/5">
-
+      <div className="mt-auto pt-8 border-t border-white/5 shrink-0">
         <div className="bg-[#353C48] rounded-2xl p-5">
-
-          <p className="text-white font-semibold">
-            HPCL Visakh Refinery
-          </p>
-
-          <p className="text-gray-500 text-sm mt-1">
-            Operations Center
-          </p>
-
+          <p className="text-white font-semibold">HPCL Visakh Refinery</p>
+          <p className="text-gray-500 text-sm mt-1">Operations Center</p>
         </div>
-
       </div>
+    </>
+  );
 
-    </aside>
+  return (
+    <>
+      {/* Desktop Sidebar */}
+      <aside
+        className="
+        hidden
+        lg:flex
+        w-72
+        min-h-screen
+        bg-[#262C36]
+        border-r border-white/5
+        px-6
+        py-8
+        flex-col
+        shrink-0
+      "
+      >
+        {sidebarContent}
+      </aside>
+
+      {/* Mobile / Tablet Drawer */}
+      <AnimatePresence>
+        {isOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={onClose}
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:hidden"
+            />
+            <motion.aside
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              className="
+                fixed
+                inset-y-0
+                left-0
+                z-50
+                w-72
+                h-full
+                bg-[#262C36]
+                border-r border-white/5
+                px-6
+                py-8
+                flex
+                flex-col
+                lg:hidden
+                shadow-2xl
+              "
+            >
+              {sidebarContent}
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
 

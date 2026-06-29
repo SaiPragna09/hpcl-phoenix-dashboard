@@ -44,8 +44,11 @@ function KPICard({
         ${color}
         relative
         overflow-hidden
-        rounded-3xl
-        p-7
+        rounded-2xl
+        sm:rounded-3xl
+        p-4
+        sm:p-6
+        lg:p-7
         shadow-xl
         border border-white/5
         hover:border-white/15
@@ -72,39 +75,39 @@ function KPICard({
 
       <div className="relative flex items-start justify-between">
 
-        <div className="flex-1">
+        <div className="flex-1 min-w-0">
 
-          <p className="text-xs uppercase tracking-[0.2em] text-gray-400">
+          <p className="text-[10px] sm:text-xs uppercase tracking-[0.15em] sm:tracking-[0.2em] text-gray-400 truncate">
             {title}
           </p>
 
-          <h1 className="text-4xl font-bold text-white mt-4">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white mt-1.5 sm:mt-3 lg:mt-4 break-words">
             {prefix}
             {value.toFixed(decimals)}
             {suffix}
           </h1>
 
           {subText && (
-            <p className="text-sm text-slate-400 mt-1">
+            <p className="text-xs sm:text-sm text-slate-400 mt-0.5 sm:mt-1">
               {subText}
             </p>
           )}
 
-          <div className="mt-6">
+          <div className="mt-3 sm:mt-5 lg:mt-6">
 
-            <div className="flex justify-between mb-2">
+            <div className="flex justify-between mb-1.5 sm:mb-2">
 
-              <span className="text-xs text-gray-400">
+              <span className="text-[11px] sm:text-xs text-gray-400">
                 Performance
               </span>
 
-              <span className="text-xs text-gray-300">
+              <span className="text-[11px] sm:text-xs text-gray-300">
                 {change}
               </span>
 
             </div>
 
-            <div className="h-2 bg-black/20 rounded-full overflow-hidden">
+            <div className="h-1.5 sm:h-2 bg-black/20 rounded-full overflow-hidden">
 
               <motion.div
                 initial={{ width: 0 }}
@@ -127,16 +130,19 @@ function KPICard({
 
           <div
             className="
-            mt-5
+            mt-3 sm:mt-4 lg:mt-5
             inline-flex
             items-center
-            px-3
-            py-1.5
-            rounded-xl
+            px-2.5
+            sm:px-3
+            py-1
+            sm:py-1.5
+            rounded-lg
+            sm:rounded-xl
             bg-emerald-500/15
           "
           >
-            <p className="text-emerald-400 text-sm font-medium">
+            <p className="text-emerald-400 text-[11px] sm:text-xs lg:text-sm font-medium">
               ↑ {change}
             </p>
           </div>
@@ -145,15 +151,22 @@ function KPICard({
 
         <div
           className="
-          w-16
-          h-16
-          rounded-2xl
+          w-10
+          h-10
+          sm:w-14
+          sm:h-14
+          lg:w-16
+          lg:h-16
+          rounded-xl
+          sm:rounded-2xl
           bg-white/10
           backdrop-blur-xl
           flex
           items-center
           justify-center
           shadow-lg
+          shrink-0
+          ml-3
         "
         >
           {icon}

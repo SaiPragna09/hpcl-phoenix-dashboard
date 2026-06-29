@@ -24,28 +24,28 @@ function CapacityUtilizationBars() {
       from-[#111B4A]
       to-[#091235]
       border border-blue-900/40
-      rounded-3xl
-      p-8
+      rounded-2xl sm:rounded-3xl
+      p-4 sm:p-6 lg:p-8
       shadow-2xl"
     >
 
-      <h2 className="text-2xl font-bold text-cyan-100 mb-8">
+      <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-cyan-100 mb-4 sm:mb-6 lg:mb-8">
         Capacity Utilization
       </h2>
 
-      <div className="space-y-7">
+      <div className="space-y-4 sm:space-y-5 lg:space-y-7">
 
         {units.map((unit) => (
 
           <div key={unit.name}>
 
-            <div className="flex justify-between mb-3">
+            <div className="flex justify-between mb-1.5 sm:mb-3">
 
-              <span className="text-slate-200 font-medium">
+              <span className="text-slate-200 font-medium text-sm sm:text-base">
                 {unit.name}
               </span>
 
-              <span className="text-cyan-100 font-semibold">
+              <span className="text-cyan-100 font-semibold text-sm sm:text-base">
                 {unit.value}%
               </span>
 
@@ -53,7 +53,7 @@ function CapacityUtilizationBars() {
 
             <div
               className="
-              h-3
+              h-2 sm:h-3
               bg-[#050B22]/60
               rounded-full
               overflow-hidden"

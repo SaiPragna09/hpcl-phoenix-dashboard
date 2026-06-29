@@ -41,7 +41,8 @@ function EnergyPerformanceTable() {
       p-8
       shadow-xl"
     >
-      <table className="w-full">
+      <div className="overflow-x-auto">
+        <table className="w-full">
 
         <thead>
 
@@ -91,6 +92,7 @@ function EnergyPerformanceTable() {
         </tbody>
 
       </table>
+      </div>
     </div>
   );
 }

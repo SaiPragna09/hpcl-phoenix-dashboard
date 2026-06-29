@@ -94,7 +94,7 @@ setFiles([]);
 
 };
 
-return ( <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8">
+return ( <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-8">
 
 
   {/* Report Information */}
@@ -113,7 +113,7 @@ return ( <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8">
 
     </div>
 
-    <div className="grid lg:grid-cols-2 gap-5">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
 
       <input
         value={title}

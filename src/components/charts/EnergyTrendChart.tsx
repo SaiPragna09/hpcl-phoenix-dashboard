@@ -20,16 +20,16 @@ const data = [
 
 function EnergyTrendChart() {
   return (
-    <div className="bg-[#353C48] rounded-3xl p-8 shadow-xl">
-      <h2 className="text-2xl font-bold text-white mb-8">
+    <div className="bg-[#353C48] rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-xl">
+      <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-white mb-4 sm:mb-6 lg:mb-8">
         Energy Trend
       </h2>
 
-      <ResponsiveContainer width="100%" height={320}>
+      <ResponsiveContainer width="100%" height={220}>
         <LineChart data={data}>
           <CartesianGrid stroke="#4B5563" />
-          <XAxis dataKey="day" stroke="#D1D5DB" />
-          <YAxis stroke="#D1D5DB" />
+          <XAxis dataKey="day" stroke="#D1D5DB" tick={{ fontSize: 11 }} />
+          <YAxis stroke="#D1D5DB" tick={{ fontSize: 11 }} />
           <Tooltip />
           <Line
             type="monotone"

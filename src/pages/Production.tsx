@@ -68,13 +68,13 @@ function Production() {
         initial="hidden"
         animate="visible"
         variants={sectionVariants}
-        className="mb-10"
+        className="mb-6 sm:mb-10"
       >
-        <h1 className="text-4xl font-bold text-white">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
           Production Analytics
         </h1>
 
-        <p className="text-gray-400 mt-2">
+        <p className="text-gray-400 mt-1 sm:mt-2 text-sm sm:text-base">
           Real-time refinery operations and unit performance
         </p>
       </motion.div>
@@ -84,7 +84,7 @@ function Production() {
         initial="hidden"
         animate="visible"
         variants={sectionVariants}
-        className="grid lg:grid-cols-4 md:grid-cols-2 gap-6"
+        className="grid lg:grid-cols-4 md:grid-cols-2 gap-3 sm:gap-5 lg:gap-6"
       >
 
         <KPICard
@@ -144,7 +144,7 @@ function Production() {
         initial="hidden"
         animate="visible"
         variants={sectionVariants}
-        className="grid lg:grid-cols-3 gap-8 mt-10"
+        className="grid lg:grid-cols-3 gap-4 sm:gap-8 mt-6 sm:mt-10"
       >
 
         <MaintenanceCountdownCard />
@@ -160,7 +160,7 @@ function Production() {
         initial="hidden"
         animate="visible"
         variants={sectionVariants}
-        className="grid lg:grid-cols-2 gap-8 mt-14"
+        className="grid lg:grid-cols-2 gap-4 sm:gap-8 mt-8 sm:mt-14"
       >
 
         <CapacityUtilizationBars />
@@ -174,10 +174,10 @@ function Production() {
         initial="hidden"
         animate="visible"
         variants={sectionVariants}
-        className="mt-14"
+        className="mt-8 sm:mt-14"
       >
 
-        <h2 className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent mb-6">
+        <h2 className="text-lg sm:text-xl lg:text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent mb-4 sm:mb-6">
           Unit Overview
         </h2>
 
@@ -190,10 +190,10 @@ function Production() {
         initial="hidden"
         animate="visible"
         variants={sectionVariants}
-        className="mt-14 mb-10"
+        className="mt-8 sm:mt-14 mb-6 sm:mb-10"
       >
 
-        <h2 className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent mb-6">
+        <h2 className="text-lg sm:text-xl lg:text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent mb-4 sm:mb-6">
           Real-Time Event Feed
         </h2>
 

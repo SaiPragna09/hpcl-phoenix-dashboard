@@ -31,7 +31,7 @@ function FilterBar() {
   ];
 
   return (
-    <div className="grid lg:grid-cols-5 md:grid-cols-2 gap-5 mb-10">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5 mb-8 lg:mb-10">
 
       {filters.map((filter) => (
         <div

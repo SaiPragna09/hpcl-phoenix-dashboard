@@ -51,17 +51,17 @@ const data = [
 function AlertTrendChart() {
   return (
     <div className="from-[#141B2F]
-to-[#1C2438] border border-slate-800 rounded-3xl p-6 shadow-xl h-[480px]">
+to-[#1C2438] border border-slate-800 rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-xl h-auto sm:h-[480px]">
 
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex flex-wrap justify-between items-start gap-2 mb-4 sm:mb-6">
 
         <div>
 
-          <h3 className="text-white text-xl font-bold">
+          <h3 className="text-white text-base sm:text-xl font-bold">
             Weekly Alert Trend
           </h3>
 
-          <p className="text-slate-400 text-sm mt-1">
+          <p className="text-slate-400 text-xs sm:text-sm mt-0.5 sm:mt-1">
             Critical vs Warning Alerts
           </p>
 
@@ -95,7 +95,7 @@ to-[#1C2438] border border-slate-800 rounded-3xl p-6 shadow-xl h-[480px]">
 
       <ResponsiveContainer
         width="100%"
-        height="85%"
+        height={300}
       >
 
         <AreaChart data={data}>

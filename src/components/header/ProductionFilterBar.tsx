@@ -115,18 +115,20 @@ function ProductionFilterBar() {
       bg-[#353C48]
       border border-white/5
       rounded-3xl
-      p-6
+      p-4 sm:p-6
       shadow-xl
-      mb-10
+      mb-8 lg:mb-10
       flex
-      flex-wrap
-      items-center
+      flex-col
+      xl:flex-row
+      items-stretch
+      xl:items-center
       justify-between
-      gap-5"
+      gap-3.5 sm:gap-5"
     >
-      <div className="flex items-center gap-4">
+      <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
 
-        <div className="flex gap-3">
+        <div className="flex gap-2 sm:gap-3 w-full sm:w-auto">
 
           {["daily", "weekly", "monthly"].map((item) => (
 
@@ -138,10 +140,12 @@ function ProductionFilterBar() {
                 )
               }
               className={`
-              px-5
-              py-3
+              flex-1 sm:flex-none
+              px-3.5 sm:px-5
+              py-2.5 sm:py-3
               rounded-2xl
               transition-all
+              text-xs sm:text-sm
               font-medium
               ${
                 selectedPeriod === item
@@ -161,11 +165,13 @@ function ProductionFilterBar() {
           value={unit}
           onChange={(e) => setUnit(e.target.value)}
           className="
-          px-5
-          py-3
+          w-full sm:w-auto
+          px-4 sm:px-5
+          py-2.5 sm:py-3
           rounded-2xl
           bg-black/20
           text-gray-300
+          text-xs sm:text-sm
           outline-none"
         >
           <option>All Units</option>
@@ -178,21 +184,23 @@ function ProductionFilterBar() {
 
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
 
         <div
           className="
+          w-full sm:w-auto
+          flex-1
           flex
           items-center
           gap-3
-          px-5
-          py-3
+          px-4 sm:px-5
+          py-2.5 sm:py-3
           rounded-2xl
           bg-black/20"
         >
           <Search
             size={18}
-            className="text-gray-400"
+            className="text-gray-400 shrink-0"
           />
 
           <input
@@ -203,29 +211,31 @@ function ProductionFilterBar() {
             }
             placeholder="Search units..."
             className="
+            w-full
             bg-transparent
             outline-none
             text-white
+            text-xs sm:text-sm
             placeholder:text-gray-500"
           />
         </div>
 
         <div
           className="
-          flex
+          hidden sm:flex
           items-center
           gap-3
-          px-5
-          py-3
+          px-4 sm:px-5
+          py-2.5 sm:py-3
           rounded-2xl
           bg-black/20"
         >
           <CalendarDays
             size={18}
-            className="text-orange-400"
+            className="text-orange-400 shrink-0"
           />
 
-          <span className="text-gray-300">
+          <span className="text-gray-300 text-xs sm:text-sm whitespace-nowrap">
             Today
           </span>
         </div>
@@ -233,19 +243,22 @@ function ProductionFilterBar() {
         <button
           onClick={exportCSV}
           className="
+          w-full sm:w-auto
+          justify-center
           flex
           items-center
           gap-3
-          px-5
-          py-3
+          px-4 sm:px-5
+          py-2.5 sm:py-3
           rounded-2xl
           bg-emerald-500
           hover:bg-emerald-400
           text-white
+          text-xs sm:text-sm
           shadow-lg
           transition-all"
         >
-          <Download size={18} />
+          <Download size={18} className="shrink-0" />
 
           Export Report
         </button>

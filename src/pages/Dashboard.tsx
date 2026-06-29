@@ -84,18 +84,18 @@ function Dashboard() {
         <motion.section variants={itemVariants}>
           <FilterBar />
 
-          <div className="mb-10">
-            <h1 className="text-4xl font-bold text-white">
+          <div className="mb-6 sm:mb-10">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
               Refinery Overview
             </h1>
 
-            <p className="text-gray-400 mt-2">
+            <p className="text-gray-400 mt-1 sm:mt-2 text-sm sm:text-base">
               HPCL Visakh Refinery Operations Analytics
             </p>
           </div>
 
           {/* KPI CARDS */}
-          <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-6">
+          <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-3 sm:gap-5 lg:gap-6">
             <KPICard
               title="Production"
               value={1.25}
@@ -161,14 +161,14 @@ function Dashboard() {
         {/* PRODUCTION TREND */}
         <motion.section
           variants={itemVariants}
-          className="mt-14"
+          className="mt-8 sm:mt-14"
         >
-          <div className="mb-7">
-            <h2 className="text-2xl font-semibold text-white">
+          <div className="mb-4 sm:mb-7">
+            <h2 className="text-lg sm:text-xl lg:text-2xl font-semibold text-white">
               Production Analytics
             </h2>
 
-            <p className="text-gray-400 text-sm mt-1">
+            <p className="text-gray-400 text-xs sm:text-sm mt-0.5 sm:mt-1">
               Production trends and departmental performance
             </p>
           </div>
@@ -179,7 +179,7 @@ function Dashboard() {
         {/* GAUGES */}
         <motion.section
           variants={itemVariants}
-          className="grid lg:grid-cols-2 grid-cols-1 gap-8 mt-14"
+          className="grid lg:grid-cols-2 grid-cols-1 gap-4 sm:gap-8 mt-8 sm:mt-14"
         >
           <EfficiencyGauge />
           <SafetyGauge />
@@ -188,7 +188,7 @@ function Dashboard() {
         {/* BAR + PIE */}
         <motion.section
           variants={itemVariants}
-          className="grid lg:grid-cols-2 grid-cols-1 gap-8 mt-14"
+          className="grid lg:grid-cols-2 grid-cols-1 gap-4 sm:gap-8 mt-8 sm:mt-14"
         >
           <DepartmentBarChart />
           <EnergyPieChart />
@@ -197,7 +197,7 @@ function Dashboard() {
         {/* ALERTS + TIMELINE */}
         <motion.section
           variants={itemVariants}
-          className="grid lg:grid-cols-2 grid-cols-1 gap-8 mt-14"
+          className="grid lg:grid-cols-2 grid-cols-1 gap-4 sm:gap-8 mt-8 sm:mt-14"
         >
           <RecentAlertsTable />
           <ActivityTimeline />
@@ -206,7 +206,7 @@ function Dashboard() {
         {/* EXPORT REPORT */}
         <motion.section
           variants={itemVariants}
-          className="mt-14 mb-10 flex justify-center"
+          className="mt-8 sm:mt-14 mb-6 sm:mb-10 flex justify-center"
         >
           <button
             onClick={exportReport}

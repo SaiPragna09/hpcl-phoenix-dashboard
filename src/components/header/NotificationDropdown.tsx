@@ -133,7 +133,9 @@ function NotificationDropdown() {
           absolute
           right-0
           mt-5
-          w-96
+          w-80
+          sm:w-96
+          max-w-[calc(100vw-2rem)]
           bg-[#353C48]
           border border-white/5
           rounded-3xl

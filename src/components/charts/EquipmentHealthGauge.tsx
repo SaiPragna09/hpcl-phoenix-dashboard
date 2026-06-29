@@ -18,15 +18,15 @@ function EquipmentHealthGauge() {
       className="
       bg-[#353C48]
       border border-slate-600
-      rounded-3xl
-      p-8
+      rounded-2xl sm:rounded-3xl
+      p-4 sm:p-6 lg:p-8
       shadow-xl"
     >
-      <h2 className="text-2xl font-bold text-white mb-8">
+      <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-white mb-4 sm:mb-6 lg:mb-8">
         Equipment Health
       </h2>
 
-      <div className="h-[320px]">
+      <div className="h-[220px] sm:h-[280px] lg:h-[320px]">
 
         <ResponsiveContainer width="100%" height="100%">
 
@@ -49,7 +49,7 @@ function EquipmentHealthGauge() {
               textAnchor="middle"
               dominantBaseline="middle"
               fill="#fff"
-              fontSize="36"
+              fontSize="28"
               fontWeight="bold"
             >
               91%
@@ -63,7 +63,7 @@ function EquipmentHealthGauge() {
 
       <div className="text-center mt-2">
 
-        <p className="text-emerald-400 font-semibold">
+        <p className="text-emerald-400 font-semibold text-sm sm:text-base">
           Healthy Equipment Fleet
         </p>
 

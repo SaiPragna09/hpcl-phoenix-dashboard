@@ -32,20 +32,20 @@ function Equipment() {
     <MainLayout>
 
       {/* Header */}
-      <div className="mb-10">
+      <div className="mb-6 sm:mb-10">
 
-        <h1 className="text-4xl font-bold text-white">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
           Equipment Analytics
         </h1>
 
-        <p className="text-gray-400 mt-2">
+        <p className="text-gray-400 mt-1 sm:mt-2 text-sm sm:text-base">
           Asset health monitoring and predictive maintenance
         </p>
 
       </div>
 
       {/* KPI Cards */}
-      <div className="grid lg:grid-cols-4 md:grid-cols-2 gap-6">
+      <div className="grid lg:grid-cols-4 md:grid-cols-2 gap-3 sm:gap-5 lg:gap-6">
 
         <div
           onClick={() => setSelectedCard("healthy")}
@@ -136,7 +136,7 @@ function Equipment() {
       </div>
 
       {/* Health + Vibration */}
-      <div className="grid lg:grid-cols-2 gap-8 mt-14">
+      <div className="grid lg:grid-cols-2 gap-4 sm:gap-8 mt-8 sm:mt-14">
 
         <EquipmentHealthGauge />
 
@@ -145,7 +145,7 @@ function Equipment() {
       </div>
 
       {/* Temperature + Remaining Useful Life */}
-      <div className="grid lg:grid-cols-2 gap-8 mt-14">
+      <div className="grid lg:grid-cols-2 gap-4 sm:gap-8 mt-8 sm:mt-14">
 
         <TemperatureTrendChart />
 
@@ -154,9 +154,9 @@ function Equipment() {
       </div>
 
       {/* Critical Equipment Alerts */}
-      <div className="mt-14">
+      <div className="mt-8 sm:mt-14">
 
-        <h2 className="text-2xl font-bold text-red-300 mb-6">
+        <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-red-300 mb-4 sm:mb-6">
           Critical Equipment Alerts
         </h2>
 
@@ -165,9 +165,9 @@ function Equipment() {
       </div>
 
       {/* Equipment Health Ranking */}
-      <div className="mt-14">
+      <div className="mt-8 sm:mt-14">
 
-        <h2 className="text-2xl font-bold text-cyan-100 mb-6">
+        <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-cyan-100 mb-4 sm:mb-6">
           Equipment Health Ranking
         </h2>
 
@@ -176,9 +176,9 @@ function Equipment() {
       </div>
 
       {/* Maintenance Schedule */}
-      <div className="mt-14">
+      <div className="mt-8 sm:mt-14">
 
-        <h2 className="text-2xl font-bold text-cyan-100 mb-6">
+        <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-cyan-100 mb-4 sm:mb-6">
           Maintenance Schedule
         </h2>
 
@@ -187,9 +187,9 @@ function Equipment() {
       </div>
 
       {/* Equipment Events */}
-      <div className="mt-14 mb-10">
+      <div className="mt-8 sm:mt-14 mb-6 sm:mb-10">
 
-        <h2 className="text-2xl font-bold text-violet-100 mb-6">
+        <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-violet-100 mb-4 sm:mb-6">
           Equipment Events
         </h2>
 

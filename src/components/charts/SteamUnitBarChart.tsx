@@ -18,14 +18,14 @@ const data = [
 
 function SteamUnitBarChart() {
   return (
-    <div className="bg-[#353C48] rounded-3xl p-8 shadow-xl">
-      <h2 className="text-2xl font-bold text-white mb-8">
+    <div className="bg-[#353C48] rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-xl">
+      <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-white mb-4 sm:mb-6 lg:mb-8">
         Steam Consumption by Unit
       </h2>
 
-      <ResponsiveContainer width="100%" height={320}>
+      <ResponsiveContainer width="100%" height={220}>
         <BarChart data={data}>
-          <XAxis dataKey="unit" stroke="#D1D5DB" />
+          <XAxis dataKey="unit" stroke="#D1D5DB" tick={{ fontSize: 11 }} />
           <YAxis stroke="#D1D5DB" />
           <Tooltip />
           <Bar

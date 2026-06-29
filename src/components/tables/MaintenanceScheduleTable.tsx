@@ -31,68 +31,51 @@ function MaintenanceScheduleTable() {
       p-8
       shadow-xl"
     >
-      <table className="w-full">
-
-        <thead>
-
-          <tr className="border-b border-slate-600">
-
-            <th className="text-left text-slate-300 pb-4">
-              Equipment
-            </th>
-
-            <th className="text-left text-slate-300 pb-4">
-              Date
-            </th>
-
-            <th className="text-left text-slate-300 pb-4">
-              Status
-            </th>
-
-          </tr>
-
-        </thead>
-
-        <tbody>
-
-          {schedules.map((item) => (
-
-            <tr
-              key={item.equipment}
-              className="border-b border-slate-700"
-            >
-
-              <td className="py-4 text-white">
-                {item.equipment}
-              </td>
-
-              <td className="py-4 text-slate-300">
-                {item.date}
-              </td>
-
-              <td className="py-4">
-
-                <span
-                  className="
-                  bg-amber-500/20
-                  text-amber-400
-                  px-3
-                  py-1
-                  rounded-full
-                  text-sm"
-                >
-                  {item.status}
-                </span>
-
-              </td>
-
+      <div className="overflow-x-auto">
+        <table className="w-full">
+          <thead>
+            <tr className="border-b border-slate-600">
+              <th className="text-left text-slate-300 pb-4">
+                Equipment
+              </th>
+              <th className="text-left text-slate-300 pb-4">
+                Date
+              </th>
+              <th className="text-left text-slate-300 pb-4">
+                Status
+              </th>
             </tr>
-
-          ))}
-
-        </tbody>
-
-      </table>
+          </thead>
+          <tbody>
+            {schedules.map((item) => (
+              <tr
+                key={item.equipment}
+                className="border-b border-slate-700"
+              >
+                <td className="py-4 text-white">
+                  {item.equipment}
+                </td>
+                <td className="py-4 text-slate-300">
+                  {item.date}
+                </td>
+                <td className="py-4">
+                  <span
+                    className="
+                    bg-amber-500/20
+                    text-amber-400
+                    px-3
+                    py-1
+                    rounded-full
+                    text-sm"
+                  >
+                    {item.status}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
     </div>
   );
